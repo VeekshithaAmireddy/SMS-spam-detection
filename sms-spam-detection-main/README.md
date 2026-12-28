@@ -1,51 +1,26 @@
-# 📱 SMS Spam Detection using Machine Learning
+# SMS spam detection
 
-## 📌 Overview
-This project focuses on building a machine learning model to detect whether an SMS message is **spam** or **ham** (not spam). It uses natural language processing (NLP) techniques and supervised learning algorithms to classify messages based on their content.
+Classifying SMS messages as spam or ham with TF-IDF and scikit-learn, and comparing ten classifiers on the same split.
 
-## 🧠 Techniques Used
-- Natural Language Processing (NLP)
-- TF-IDF Vectorization
-- Multinomial Naive Bayes Classifier
-- Logistic Regression, SVM (optional comparisons)
+## Data
 
-## 📂 Dataset
-- Source: [UCI SMS Spam Collection Dataset](https://archive.ics.uci.edu/ml/datasets/SMS+Spam+Collection)
-- The dataset contains **5,574** SMS messages labeled as **spam** or **ham**
+`spam (1).csv`, the UCI SMS Spam Collection: 5,572 messages, 403 of them duplicates, leaving 5,169 after deduplication. 87% ham, 13% spam.
 
-## 🛠️ Tools & Libraries
-- Python
-- Pandas & NumPy
-- Scikit-learn
-- NLTK
-- Matplotlib / Seaborn (for visualizations)
+## What the notebook does
 
-## 🔄 Workflow
-1. **Data Loading**: Loaded SMS message dataset using pandas.
-2. **Text Preprocessing**:
-   - Lowercasing
-   - Removing punctuation & stop words
-   - Stemming (using NLTK)
-3. **Feature Extraction**:
-   - Applied **TF-IDF Vectorizer** to convert text into numerical form.
-4. **Model Training**:
-   - Trained **Multinomial Naive Bayes** classifier
-   - Also tested **Logistic Regression** and **SVM** for performance comparison.
-5. **Evaluation**:
-   - Measured **Accuracy**, **Precision**, **Recall**, **Confusion Matrix**
+- Cleans the data: drops the empty unnamed columns, renames them to target and text, encodes the labels, and removes duplicates.
+- Explores message length: spam messages average 138 characters against 70 for ham.
+- Preprocesses the text: lowercase, tokenise, keep alphanumeric tokens, drop stopwords and punctuation, Porter stemming.
+- Compares bag-of-words and TF-IDF (3,000 features) across Gaussian, Multinomial and Bernoulli naive Bayes. Multinomial naive Bayes with TF-IDF gets 97.7% accuracy and precision 1.00.
+- Trains ten classifiers on the same features (SVC, k-nearest neighbours, naive Bayes, extra trees, random forest, logistic regression, gradient boosting, AdaBoost, bagging and a decision tree) and compares them on accuracy and precision. SVC is the best single model at 98.2% accuracy and 98.4% precision.
+- Puts SVC, Multinomial naive Bayes and extra trees into a soft-voting ensemble: 98.4% accuracy and 99.2% precision.
+- Saves the TF-IDF vectoriser and the naive Bayes model with pickle (`vectorizer (1).pkl` and `model (2).pkl`).
 
-## 📊 Results
-- Achieved high accuracy (>95%) using Multinomial Naive Bayes.
-- The model effectively detects spam messages from unseen data.
+## Running it
 
-## 📸 Output Screenshots
-| Message Text Example | Predicted Label |
-|----------------------|-----------------|
-| "Congratulations! You have won a prize..." | Spam |
-| "Can we meet at 6?" | Ham |
+```
+pip install pandas numpy scikit-learn nltk wordcloud matplotlib seaborn
+jupyter notebook "FINAL SMS SPAM DETECTION.ipynb"
+```
 
-![Confusion Matrix](screenshots/confusion_matrix.png)
-![TF-IDF Vectorizer Output](screenshots/tfidf_output.png)
-
-## 🎥 Video Explanation (Optional)
-*A video walkthrough of the project is availabl*
+NLTK's `punkt` and `stopwords` are downloaded inside the notebook. All files sit in the `sms-spam-detection-main` folder.
